@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-900: #0a0f1e;
+  --color-navy-800: #111827;
+  --color-navy-700: #1a2332;
+  --color-navy-600: #243044;
+  --color-navy-500: #334155;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #0a0f1e;
+  min-height: 100vh;
+}
+
+.glass {
+  background: rgba(17, 24, 39, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-strong {
+  background: rgba(17, 24, 39, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(139, 92, 246, 0.1), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.status-ok { color: #22c55e; }
+.status-warning { color: #eab308; }
+.status-critical { color: #ef4444; }
+.status-na { color: #6b7280; }
+
+/* Global form elements */
+select,
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="email"],
+input[type="search"],
+textarea {
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+select:focus,
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+}
+
+select option {
+  background: #1e293b;
+  color: #fff;
+}
+
+body {
+  color: #d1d5db;
+  font-size: 0.9375rem;
+}
+
+/* Light mode */
+.light-mode body {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.light-mode .glass {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.light-mode .glass-strong {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* TabNav — dark default, light-mode override */
+.tabnav-container {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tabnav-inactive:hover {
+  background: rgba(51, 65, 85, 0.5);
+}
+
+.light-mode .tabnav-container {
+  background: rgba(148, 163, 184, 0.25);
+}
+
+.light-mode .tabnav-inactive {
+  color: #475569;
+}
+
+.light-mode .tabnav-inactive:hover {
+  background: rgba(148, 163, 184, 0.35);
+  color: #1e293b;
+}
